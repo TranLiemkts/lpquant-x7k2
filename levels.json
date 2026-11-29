@@ -1,7 +1,7 @@
 {
  "schema": "lpquant.levels.v1",
- "built": "29/11/2026 06:29",
- "build_ms": 1795907710913,
+ "built": "29/11/2026 13:44",
+ "build_ms": 1795933807093,
  "spot": 3653.49,
  "basis": 12.0,
  "gld_mult": 10.9255,
@@ -16,8 +16,8 @@
    "rank": "oi",
    "gex": {
     "cme": 28.21,
-    "gld": 84.29,
-    "at_spot": 112.32
+    "gld": 79.49,
+    "at_spot": 107.52
    },
    "hedge": [],
    "levels": [
@@ -73,8 +73,8 @@
      "key": "FLIP",
      "name": "Gamma Flip",
      "pool": "GC+GLD",
-     "xau": 3481.55,
-     "strike": 3493.55,
+     "xau": 3471.76,
+     "strike": 3483.76,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -117,7 +117,7 @@
    "strike": 350.0,
    "hard": 100,
    "doi": 0,
-   "gex": 0.9993,
+   "gex": 1.4339,
    "oi": 1579,
    "side": "c"
   },
@@ -129,7 +129,7 @@
    "strike": 320.0,
    "hard": 100,
    "doi": 0,
-   "gex": -1.639,
+   "gex": -2.153,
    "oi": 2350,
    "side": "p"
   }
