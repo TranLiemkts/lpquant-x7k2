@@ -891,7 +891,7 @@ function drawTH(ctx, plotW, h) {
   setInterval(tick, 2000); setTimeout(tick, 3000);
   bar.addEventListener("click", () => setTimeout(() => { key = ""; tick(); }, 60));
   // ── số phiên bản (để biết đang chạy bản nào) ──
-  const WEB_VER = "web 16 · B9b6 27/11";
+  const WEB_VER = "web 17 · B9b6e 01/12";
   window.TVLB_WEB_VER = WEB_VER;
   function showVer() { fetch(API("/api/version")).then((r) => r.json()).then((v) => { const t = `${WEB_VER} · máy chủ ${v.version || "?"}`;
       const e = document.querySelector("#t5ver"); if (e) e.textContent = t; const h = document.querySelector("#tvlbPlus .pm h3"); if (h) h.innerHTML = `TVLB+ <span style="font-size:10px;font-weight:400;opacity:.7">${t}</span>`; })
@@ -1875,19 +1875,8 @@ html.dt-tool #chartWrap{cursor:crosshair}`;
     return b >= 0 && t - a[b] <= 7200 ? D9.fh[b] : null;
   }
   const fhOn = () => C9.flip !== "cu" && !!(D9.fh && D9.fh.length);
-  // 9b-6c số 292: giờ CME Globex của vàng (giờ Chicago): CN 17:00 → T6 16:00, nghỉ 16:00–17:00 mỗi ngày; ngày nghỉ cả ngày (và tối hôm trước từ 16:00).
-  // Ngày nghỉ nửa ngày KHÔNG cần: giờ đóng sớm của chúng (≥ 12:00) đã nằm trong giờ nghỉ đêm 11:30–20:00 của B10b.
-  const CME_FULL = new Set(["2026-12-25", "2027-01-01", "2027-03-26", "2027-12-24", "2027-12-31"]);   // GIẢ THUYẾT theo lịch CME; kiểm lại hằng năm
-  const nextDay = (d) => new Date(Date.parse(d + "T12:00:00Z") + 86400e3).toISOString().slice(0, 10);
-  const cmeMemo = new Map();
-  function cmeOpen(t) {
-    let v = cmeMemo.get(t); if (v !== undefined) return v;
-    const cm = chiMin(t), d = chiSlot(t).d, wd = new Date(d + "T12:00:00Z").getUTCDay();
-    if (CME_FULL.has(d) || (cm >= 960 && CME_FULL.has(nextDay(d)))) v = false;
-    else if (wd === 6) v = false; else if (wd === 0) v = cm >= 1020; else if (wd === 5) v = cm < 960;
-    else v = !(cm >= 960 && cm < 1020);
-    if (cmeMemo.size > 200000) cmeMemo.clear(); cmeMemo.set(t, v); return v;
-  }
+  // 9b-6c số 292: giờ CME Globex của vàng. 9b-6e số 315: hàm và lịch lễ CHUYỂN sang app.js (cmeOpenAt) để board live và Backtest dùng CHUNG một lịch.
+  const cmeOpen = (t) => cmeOpenAt(t);
   async function loadW9() {   // mọi ngày có data\walls9a (lùi từng ngày tới khi 4 ngày liền không có)
     if (D9.w9 && Date.now() - D9.w9At < 10 * 60e3) return;
     const out = {};

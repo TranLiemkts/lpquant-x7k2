@@ -1118,6 +1118,7 @@ function ofModel() {
       if (typeof p.blocked === "boolean" && !nw) gate.push([!p.blocked, "Chế độ Gamma cho phép"]);   // v23u: 9A/9B bị chặn vì Flip xa đã có dòng cổng Flip riêng, không lặp lại
       if (nw && flip == null) gate.push([false, "Có mốc Gamma Flip"]);
       if (nw && OFS.b10bTime !== false) { const cm = chiMin(k.time + (TF_SEC[S.tf] || 300)); gate.push([!(cm >= 690 && cm < 1200), "Ngoài giờ nghỉ đêm " + chiToVn("11:30") + "–" + chiToVn("20:00") + " giờ VN (B10b; 11:30–20:00 Chicago)"]); }   // B9b5c-3
+      if (nw && ofOn("b10bCme")) { const op = cmeOpenAt(k.time) && cmeOpenAt(k.time + (TF_SEC[S.tf] || 300)); gate.push([op, "CME đang mở cửa (không mở lệnh khi CME đóng: cuối tuần, 16:00–17:00 Chicago, ngày nghỉ cả ngày; số 315)"]); }   // 9b-6e số 315: như cổng 292 của Backtest
       if (nw && !ofX("x_nwconf")) conf = [];   // B9b5c-3: B10b của anh Nam cho 9A/9B KHÔNG dùng ô xác nhận nào (chỉ hình thái nến); bật «x_nwconf» để thêm lại
       const cOk = conf.filter((x) => x[1]).length, need = nw && !ofX("x_nwconf") ? 0 : minC;   // v23v: đúng như engine (score >= minConf): ít ô tick hơn mức tối thiểu thì KHÔNG BAO GIỜ đủ
       // v23t: số x/y hiển thị bên ngoài = các ô XÁC NHẬN đang tick trong menu (không cộng hình thái + cổng như v23s). Hình thái và cổng vẫn bắt buộc: "full" = đủ cả ba.
@@ -1459,6 +1460,7 @@ function ofEntries() {
     if (!w.chk.full) continue;
     const idx = /^nw[ar]/.test(w.p.id) ? w.chk.revIdx : w.chk.cj, rt = /^nwr/.test(w.p.id);
     if (idx == null || !c[idx + 1]) continue;
+    if (ofOn("b10bCme") && !cmeOpenAt(c[idx + 1].time)) continue;   // 9b-6e số 315: nến vào lệnh lúc CME đóng → không mở (như Backtest «CME đóng cửa lúc vào»)
     const sell = w.p.side === "SELL", e = c[idx + 1].open, rk = e * 0.003;
     const wl = shownLevels().filter((x) => (sell ? x <= e - rk : x >= e + rk)).sort((a, b) => (sell ? b - a : a - b));   // v23am-17: TP1 = tường đang hiển thị kế tiếp cách giá vào ≥ 1R (không có thì quay về 0,60% cũ); TP2 = tường sau đó
     out.push({ i: idx, time: c[idx].time, side: w.p.side, entry: e, sl: e * (sell ? 1.003 : 0.997), tp1: wl.length ? wl[0] : e * (sell ? 0.994 : 1.006), tp2: wl.length > 1 ? wl[1] : null, tag: /^nwa/.test(w.p.id) ? (w.p.gx ? "9C" : "9A") : (w.p.gx ? "9D" : "9B"), gx: w.p.gx || undefined, n2: n2 || undefined, rt: rt || undefined, score: 0, max: 0, virt: true, wkey: w.p.id + "|" + w.time,
@@ -1818,6 +1820,7 @@ function ofInitUI() {
     <div class="muted" style="margin:2px 0 4px">R:R tối thiểu riêng cho nhóm HG (TP1 = tường đang hiển thị kế tiếp): ${sel("ofRRh", [0, 1, 1.5, 2, 2.5, 3].map((n) => [n, n === 0 ? "0 (tắt)" : String(n)]), hgRRmin())} (mặc định 2 = lời ≥ 2 × lỗ)</div>
     ${H("②b 9A/9B theo B10b (dự thảo anh Nam 23/11) · áp cả 9C/9D🧪", "mặc định = đúng B10b; tắt ô nào là đi KHÁC B10b (chỉ để so). Các ô dưới áp cho cả 9C/9D; riêng suất lệnh và «lệnh còn mở» thì 9C/9D tính NHÓM RIÊNG. B10b chưa được duyệt chính thức, CHƯA KIỂM ĐỊNH bằng backtest.")}
     ${xrow("x_nwconf", "Bắt 9A/9B/9C/9D đạt thêm ô xác nhận theo menu ③ (KHÔNG có trong B10b; mặc định TẮT)")}${row("b10bTime", "<b>Nghỉ vào lệnh 9A/9B/9C/9D ban đêm</b> (đúng B10b)<br>Từ <b>" + chiToVn("11:30") + " đến " + chiToVn("20:00") + " sáng giờ VN</b>: không mở lệnh mới cho 9A, 9B, 9C, 9D (gồm cả 9B FLIP, HỒI TEST, LẦN 2). " + chiToVn("20:00") + " là giờ ước chừng có số OI mới.<br>Lệnh đang chạy KHÔNG bị ô này đóng; việc đóng lệnh lúc " + chiToVn("12:30") + " do ô «Đóng lệnh lúc …» quyết. <i>(Giờ Chicago: 11:30 → 20:00. Giờ VN tự đổi theo mùa: mùa đông Mỹ 00:30 → 09:00, mùa hè Mỹ (khoảng tháng 3 đến tháng 11) 23:30 → 08:00.)</i>", ["b10bTime"])}
+    ${row("b10bCme", "<b>Không mở lệnh 9A/9B/9C/9D khi CME đóng cửa</b> (số 315, đã quyết 30/11; cùng lịch với ô «Chỉ khi CME mở cửa» của Backtest)<br>CME đóng: thứ Bảy; Chủ nhật trước 17:00 Chicago; thứ Sáu sau 16:00; 16:00–17:00 Chicago mỗi ngày; ngày nghỉ cả ngày (lịch lễ là GIẢ THUYẾT theo lịch CME). Giá, tường, Flip vẫn hiện; lệnh đang chạy KHÔNG bị đóng. Lý do: cuối tuần GC đứng giá còn XAUUSDT chạy, basis và Flip không tin được (số 322).", ["b10bCme"])}
     ${row("b10bCap", "Tối đa 1 lệnh mỗi phía (BUY/SELL) và 2 lệnh mỗi ngày, tính cả lệnh đã chốt hôm nay <span style='color:#ce93d8'>· 9C/9D cùng luật nhưng SUẤT RIÊNG (thêm tối đa 1 lệnh/phía, 2 lệnh/ngày cho 9C/9D, không chiếm suất 9A/9B)</span>", ["b10bCap"])}${row("b10bOne", "Không mở lệnh mới khi lệnh trước CÙNG NHÓM còn đang mở <span style='color:#ce93d8'>· 9A/9B xét với 9A/9B; 9C/9D xét với 9C/9D (lệnh nhóm này không chặn nhóm kia)</span>", ["b10bOne"])}
     ${xrow("x_nw2", '<b style="color:#ffb74d">Cho phép LẦN 2</b> (cú chạm/phá thứ 2, 3… cùng tường cùng chiều trong ngày; áp cả 9A/9B và 9C/9D) — KHÔNG theo B10b, CHƯA KIỂM CHỨNG, chỉ để SO SÁNH; mặc định TẮT. Lệnh lần 2 ghi riêng (nhãn «LẦN 2», nhật ký alt = lan2), không chiếm suất 1 lệnh/phía · 2 lệnh/ngày')}
     ${xrow("x_nwrt", '<b style="color:#ffb74d">9B HỒI TEST</b> (phá tường rồi quay lại chạm, bị đẩy đi tiếp → vào theo hướng phá; chỉ ngày Gamma âm; chỉ tường chính, 9C/9D không có hồi test) — KHÔNG có trong B10b, CHƯA KIỂM CHỨNG, chỉ để SO SÁNH; mặc định TẮT. Ghi riêng (nhãn «HỒI TEST», nhật ký alt = retest), không chiếm suất B10b')}
@@ -2602,6 +2605,19 @@ const ofEntW = (w) => !!(S.ofIn && S.ofIn.has(w.p.id + "|" + w.time));   // nế
 const ofTagName = (g) => g.tag || (/HEDGE/i.test(g.type || "") ? "HG" : "TL");
 const ofKey = (g) => (of9Tag(g.tag) ? "OF9|" + (g.id || `${g.tag}|${g.side}|${g.time}`) : `OF|${g.type}|${g.side}|${g.time}`);   // = id trong nhật ký (jFromOF dùng cùng công thức cho lệnh HG/TL)
 const chiMin = (t) => { const q = {}; for (const x of CHI_FMT.formatToParts(new Date(t * 1000))) q[x.type] = x.value; return (q.hour === "24" ? 0 : +q.hour) * 60 + +q.minute; };
+// 9b-6e số 315 (chuyển từ tvlb_tinhieu.js, cổng 292): CME Globex vàng có MỞ CỬA tại giây t không (giờ Chicago): CN 17:00 → T6 16:00, nghỉ 16:00–17:00 mỗi ngày;
+// ngày nghỉ cả ngày (và tối hôm trước từ 16:00). MỘT hàm cho cả board live (cổng 9A/9B/9C/9D) và trang Backtest (khung 9A-9D), để hai bên cùng lịch.
+// Ngày nghỉ nửa ngày KHÔNG cần: giờ đóng sớm (≥ 12:00 Chicago) đã nằm trong giờ nghỉ đêm 11:30–20:00 của B10b.
+const TVLB_CME_FULL = new Set(["2026-12-25", "2027-01-01", "2027-03-26", "2027-12-24", "2027-12-31"]);   // GIẢ THUYẾT theo lịch CME; kiểm lại hằng năm
+const cmeOpenMemo = new Map();
+function cmeOpenAt(t) {
+  let v = cmeOpenMemo.get(t); if (v !== undefined) return v;
+  const cm = chiMin(t), d = chiSlot(t).d, wd = new Date(d + "T12:00:00Z").getUTCDay(), nd = new Date(Date.parse(d + "T12:00:00Z") + 86400e3).toISOString().slice(0, 10);
+  if (TVLB_CME_FULL.has(d) || (cm >= 960 && TVLB_CME_FULL.has(nd))) v = false;
+  else if (wd === 6) v = false; else if (wd === 0) v = cm >= 1020; else if (wd === 5) v = cm < 960;
+  else v = !(cm >= 960 && cm < 1020);
+  if (cmeOpenMemo.size > 200000) cmeOpenMemo.clear(); cmeOpenMemo.set(t, v); return v;
+}
 // số phút còn lại tới 12:30 Chicago (tính từ lúc vào lệnh t0; xấp xỉ, bỏ qua 2 ngày/năm đổi giờ mùa hè)
 function ofChiRemain(t0) { const m = chiMin(t0), add = m < 750 ? 750 - m : 1440 - m + 750; return Math.round((t0 + add * 60 - nowSec()) / 60); }
 const ofHm = (min) => (min >= 60 ? `${Math.floor(min / 60)} giờ ${String(min % 60).padStart(2, "0")} phút` : `${min} phút`);
