@@ -1,12 +1,12 @@
 {
  "schema": "lpquant.levels.v1",
- "built": "02/12/2026 17:44",
- "build_ms": 1796208027689,
- "spot": 3630.02,
+ "built": "03/12/2026 06:18",
+ "build_ms": 1796253312048,
+ "spot": 3657.36,
  "basis": 12.0,
- "gld_mult": 10.9794,
- "gld": 330.62,
- "rf": 0.04206999778747558,
+ "gld_mult": 10.9041,
+ "gld": 335.41,
+ "rf": 0.04215000152587891,
  "default_set": "month",
  "sets": {
   "month": {
@@ -15,9 +15,9 @@
    "date": "2026-12-01",
    "rank": "oi",
    "gex": {
-    "cme": -92.92,
-    "gld": 0.0,
-    "at_spot": -99.84
+    "cme": -70.12,
+    "gld": -191.59,
+    "at_spot": -269.15
    },
    "hedge": [],
    "levels": [
@@ -29,7 +29,7 @@
      "strike": 3900.0,
      "hard": 100,
      "doi": 648,
-     "gex": 44.1979,
+     "gex": 47.9152,
      "oi": 8589,
      "side": "c"
     },
@@ -41,7 +41,7 @@
      "strike": 3800.0,
      "hard": 70,
      "doi": 746,
-     "gex": 22.6929,
+     "gex": 24.2896,
      "oi": 6047,
      "side": "c"
     },
@@ -53,7 +53,7 @@
      "strike": 3600.0,
      "hard": 36,
      "doi": 31,
-     "gex": 1.5339,
+     "gex": 1.6229,
      "oi": 3767,
      "side": "p"
     },
@@ -65,7 +65,7 @@
      "strike": 3500.0,
      "hard": 100,
      "doi": 648,
-     "gex": -67.4301,
+     "gex": -65.0025,
      "oi": 10414,
      "side": "p"
     },
@@ -73,8 +73,8 @@
      "key": "FLIP",
      "name": "Gamma Flip",
      "pool": "GC+GLD",
-     "xau": 3811.13,
-     "strike": 3823.13,
+     "xau": 3668.0,
+     "strike": 3680.0,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -89,7 +89,7 @@
      "strike": 3500.0,
      "hard": null,
      "doi": null,
-     "gex": -67.4301,
+     "gex": -65.0025,
      "oi": null,
      "side": null
     },
@@ -108,17 +108,42 @@
    ]
   }
  },
- "gld_levels": [],
+ "gld_levels": [
+  {
+   "key": "GCW",
+   "name": "Call Wall",
+   "pool": "GLD",
+   "xau": 3685.59,
+   "strike": 338.0,
+   "hard": 100,
+   "doi": 64,
+   "gex": 4.5344,
+   "oi": 457,
+   "side": "c"
+  },
+  {
+   "key": "GPW",
+   "name": "Put Wall",
+   "pool": "GLD",
+   "xau": 3489.31,
+   "strike": 320.0,
+   "hard": 100,
+   "doi": 320,
+   "gex": -0.0061,
+   "oi": 489,
+   "side": "p"
+  }
+ ],
  "macro": {
   "DXY": {
-   "v": 104.727,
-   "chg": 0.007,
-   "pct": 0.01
+   "v": 104.842,
+   "chg": 0.122,
+   "pct": 0.12
   },
   "US10Y": {
-   "v": 5.054,
-   "chg": 0.131,
-   "pct": 2.66
+   "v": 5.076,
+   "chg": 0.022,
+   "pct": 0.44
   }
  },
  "fred": {},
