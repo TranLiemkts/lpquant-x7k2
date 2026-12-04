@@ -660,7 +660,7 @@ function drawOverlayBase() {
   }
   if ($("#lySMC")?.checked && S.smc) drawSMC(ctx, plotW, plotH);
   { const rg = P ? regimePct(P.underlying, P.gamma_flip) : null;
-    $("#chartInfo").textContent = P ? `${P.source} · ${P.strikes.length} strikes · ${(() => { const A = bangA(); return A ? `Net GEX tổng GC+GLD ${fmtK(A.g)} (${P.source} ${fmtK(P.net_gex)})` : `Σ ${P.source} ${fmtK(P.net_gex)}`; })()} · ${rg.pct == null ? "?" : `${rg.pct >= 0 ? "+Γ" : "−Γ"} ${rg.pctTxt} Flip`}${(() => { const A = bangA(); return A ? ` · Bảng A ${A.short}` : ""; })()} · mốc chưa kiểm định` : "Chưa có dữ liệu Options";
+    $("#chartInfo").textContent = P ? `${P.source} · ${P.strikes.length} strikes · ${(() => { const A = bangA(); return A ? `Net GEX tổng GC+GLD${A.tho ? " thô" : ""} ${fmtK(A.g)} (${P.source} ${fmtK(P.net_gex)}${A.tho ? " đã hệ số" : ""})` : `Σ ${P.source} ${fmtK(P.net_gex)}`; })()} · ${rg.pct == null ? "?" : `${rg.pct >= 0 ? "+Γ" : "−Γ"} ${rg.pctTxt} Flip`}${(() => { const A = bangA(); return A ? ` · Bảng A ${A.short}` : ""; })()} · mốc chưa kiểm định` : "Chưa có dữ liệu Options";
     if (window.TVLB_COMPACT && P) { const el = $("#chartInfo"); el.textContent = el.textContent.replace(/ · \d+ strikes/, "").replace("mốc chưa kiểm định", "chưa kiểm định"); } }   // 7o số 141: chế độ gọn rút gọn ô thông tin
 }
 
@@ -867,7 +867,7 @@ const OF_FLIP_OPTS = [["near", "Giá trong VÙNG ĐỆM quanh Flip thì đứng 
 (function () { let ch = false; if (OFS.x_noflip || OFS.x_flipfar) { delete OFS.x_noflip; delete OFS.x_flipfar; OFS.x_flipnear = true; ch = true; } if (!OFS.b10bMig) { if (OFS.x_flipnear === undefined) OFS.x_flipnear = true; OFS.x_regime = true; OFS.b10bMig = 1; ch = true; } if (ch) try { localStorage.setItem(OF_LS, JSON.stringify(OFS)); } catch (e) { } })();
 function ofFlipMode() { return ofX("x_flipnear") ? "near" : "off"; }
 // ── B9b5d: VÙNG ĐỆM QUANH FLIP (anh Nam Zalo 24-25/11: chặn/cảnh báo bằng vùng đệm quanh Flip GẦN, tính theo % hoặc ATR, và phân biệt theo loại lệnh bật lại / theo xu hướng).
-// Anh Nam CHƯA cho số → mọi con số dưới đây là THAM SỐ CHƯA KIỂM ĐỊNH (Claude chọn mặc định 0,5% ≈ 18$ ở giá 3.650, gần ngưỡng 20$ cũ để hành vi ít đổi).
+// 9b6g (334): anh Nam 03/12 (CH29) đã cho số: vùng ±0,5% quanh Flip CHỈ là cảnh báo vùng chuyển pha, KHÔNG tự vào lệnh (mặc định 0,5% đúng số này). (Ghi chú cũ 9b-5d: anh Nam chưa cho số → mọi con số dưới đây là THAM SỐ CHƯA KIỂM ĐỊNH (Claude chọn mặc định 0,5% ≈ 18$ ở giá 3.650, gần ngưỡng 20$ cũ để hành vi ít đổi).
 // Loại lệnh: «A» = bật lại (9A; TL1·2 Bẫy, HG dùng chung công tắc Flip gần như trước) · «B» = theo xu hướng (9B). Mặc định: 9A đứng ngoài trong vùng đệm; 9B KHÔNG (B10b coi chính Gamma Flip là một mốc để đánh 9B phá vỡ).
 const FB_MODES = [["pct", "% giá Flip (mặc định)"], ["atr", "× ATR(14) nến 1 giờ"], ["usd", "$ cố định (cách cũ)"]];
 const FB_VALS = { pct: [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1], atr: [0.5, 0.75, 1, 1.5, 2, 3], usd: [5, 10, 15, 20, 30, 50] };
@@ -905,12 +905,16 @@ const ofNearFlip = (p, flip, t) => p != null && flip != null && Math.abs(p - fli
 // Có áp vùng đệm cho loại lệnh này không (A = 9A bật lại, B = 9B theo xu hướng). Công tắc chung «Lọc Flip» tắt thì không áp loại nào.
 const ofFbOn = (typ) => ofX("x_flipnear") && (typ === "B" ? OFS.fbB === true : OFS.fbA !== false);
 // ── B9b5d: chế độ NGÀY theo Bảng A (Handbook, anh Nam 15/11): TỔNG Net GEX mọi pool. Dashboard chỉ có GC + GLD (thiếu XAU/QTY, số 252). Chỉ để XEM cạnh chế độ theo Flip; KHÔNG dùng để chọn 9A/9B.
+// 9b6g (330, anh Nam CH07 03/12): Bảng A dùng Net GEX THÔ (chưa nhân hệ số kỳ hạn 40/40/20) = net_gex_tho của server; mốc ±500 triệu / ±2 tỷ giữ tạm.
+// Server cũ chưa có net_gex_tho → dùng net_gex (đã hệ số) như trước, cờ tho = false. gw = tổng đã hệ số (chỉ để xem).
 function bangA() {
   const gc = opt("GC"), gl = opt("GLD"); if (gc?.net_gex == null && gl?.net_gex == null) return null;
-  const g = (gc?.net_gex || 0) + (gl?.net_gex || 0), B = 1e9, Mi = 1e6, sgn = g >= 500 * Mi ? 1 : g > -500 * Mi ? 0 : -1;
+  const nv = (o) => (o == null ? null : o.net_gex_tho != null ? o.net_gex_tho : o.net_gex), tho = [gc, gl].every((o) => o == null || o.net_gex == null || o.net_gex_tho != null);
+  const gw = (gc?.net_gex || 0) + (gl?.net_gex || 0);
+  const g = (nv(gc) || 0) + (nv(gl) || 0), B = 1e9, Mi = 1e6, sgn = g >= 500 * Mi ? 1 : g > -500 * Mi ? 0 : -1;
   const zone = g > 2 * B ? "Gamma dương MẠNH (dealer phanh mạnh)" : g >= 500 * Mi ? "Gamma dương (dealer phanh)" : g > -500 * Mi ? "TRUNG TÍNH (−500M…+500M: chờ hướng)" : g >= -2 * B ? "Gamma âm (dealer đạp ga, trending)" : "Gamma âm MẠNH (< −2B: không BUY dưới Flip)";
   const short = g > 2 * B ? "+Γ mạnh" : sgn > 0 ? "+Γ" : sgn < 0 ? (g < -2 * B ? "−Γ mạnh" : "−Γ") : "trung tính";
-  return { g, gc: gc?.net_gex ?? null, gl: gl?.net_gex ?? null, sgn, zone, short, gcOnly: gl?.net_gex == null, glOnly: gc?.net_gex == null };
+  return { g, gw, tho, gc: nv(gc), gl: nv(gl), sgn, zone, short, gcOnly: gl?.net_gex == null, glOnly: gc?.net_gex == null };
 }
 // So chế độ theo Flip (dấu giá − Flip) với Bảng A: «khớp», «KHÁC» hoặc «Bảng A trung tính».
 const bangAvsFlip = (A, negG) => (!A ? "" : A.sgn === 0 ? "Bảng A trung tính" : (A.sgn < 0) === !!negG ? "khớp" : "KHÁC");
@@ -1610,10 +1614,14 @@ function ofCtxExtra(M) {
   const P = prim(), gc = opt("GC"), gl = opt("GLD");
   try { const A = bangA(), g = A ? A.g : null, B = 1e9, Mi = 1e6;   // B9b5c-3: anh Nam 15/11 (Module 3-4, Bảng A): Net GEX = TỔNG mọi pool (GC/OG + GLD + …), không lấy riêng GC · B9b5d: dùng chung hàm bangA()
     const zone = A ? A.zone : "";
-    const dx = [gc, gl].reduce((a, o) => a + ((o?.strikes || []).reduce((q, x) => q + (Number(x.dex) || 0), 0)), 0), dOk = [gc, gl].some((o) => (o?.strikes || []).some((x) => x.dex != null));
+    // 9b6g (327): Σ DEX = Net DEX MỌI dòng đã chọn kỳ (o.net_dex, như V2 M10); bản server cũ chưa có thì cộng DEX các strike ±8% như trước
+    const dxOf = (o) => (o?.net_dex != null ? Number(o.net_dex) || 0 : (o?.strikes || []).reduce((q, x) => q + (Number(x.dex) || 0), 0));
+    const dx = [gc, gl].reduce((a, o) => a + dxOf(o), 0), dOk = [gc, gl].some((o) => o?.net_dex != null || (o?.strikes || []).some((x) => x.dex != null));
+    const dauM = gc?.dau_mode || gl?.dau_mode, dauTxt = dauM === "dealer_short" ? "dấu DEX: Dealer Short (−1), anh Nam CH03a 03/12; quy tắc Hình 5 chưa đối chiếu dấu với Handbook"
+      : dauM ? `dấu DEX: ${gc?.dau_label || gl?.dau_label || dauM} — KHÔNG phải chỉ thị anh Nam` : "dấu DEX: bản server cũ (+1), chưa theo chỉ thị";
     const h5 = g == null ? "" : g > 500 * Mi ? "Range: bán kháng cự, mua hỗ trợ" : g < -500 * Mi ? (!dOk ? "cần DEX" : dx > 0 ? "Gamma Squeeze Risk (bull)" : "Bearish Expansion (theo xu hướng giảm)") : "trung tính: chờ";
-    out.gex = `Tổng <b>${fmtK(g)}$</b> (GC ${fmtK(gc?.net_gex)} + GLD ${fmtK(gl?.net_gex)})${zone ? ` → <b>${zone}</b>` : ""} <span class="muted">(Bảng A theo tổng; thiếu pool XAU/QTY)</span>`
-      + `<br>Σ DEX ${dOk ? fmtK(dx) + "$" : "—"} → Hình 5: <b>${h5}</b> <span class="muted">(dấu DEX dealer: giả định, chưa đối chiếu)</span>`; } catch (e) { }
+    out.gex = `Tổng${A?.tho ? " thô" : ""} <b>${fmtK(g)}$</b> (GC ${fmtK(A?.gc)} + GLD ${fmtK(A?.gl)})${zone ? ` → <b>${zone}</b>` : ""} <span class="muted">(Bảng A theo tổng ${A?.tho ? "Net THÔ, chưa nhân hệ số kỳ hạn (anh Nam CH07); đã hệ số " + fmtK(A.gw) : "đã nhân hệ số kỳ hạn (server cũ)"}; mốc ±500 tr/±2 tỷ tạm; thiếu pool XAU/QTY)</span>`
+      + `<br>Σ DEX ${dOk ? fmtK(dx) + "$" : "—"} → Hình 5: <b>${h5}</b> <span class="muted">(${dauTxt})</span>`; } catch (e) { }
   try { out.tenor = tenorWTxt(P) + (P?.tenor_w?.on ? " <span class=\"muted\">(chưa kiểm định)</span>" : ""); } catch (e) { }
   try { const mg = P?.chart?.magnet;
     if (mg != null) { const st = (P.strikes || []).reduce((b, x) => (x.chart != null && (b == null || Math.abs(x.chart - mg) < Math.abs(b.chart - mg)) ? x : b), null), gx = st?.net_gex;
@@ -1815,7 +1823,7 @@ function ofInitUI() {
     <div class="muted" style="margin:2px 0 2px">Vùng đệm quanh Flip: ${sel("ofFbM", FB_MODES, ofFbMode())} <span id="ofFbVw">${ofFbValSel()}</span></div>
     <div class="muted" style="font-size:10.5px;margin:0 0 3px" id="ofFbNow">${ofFbNowTxt()}</div>
     ${row("fbA", "9A (và 9C) bật lại: ĐỨNG NGOÀI khi giá trong vùng đệm (bật lại cần Gamma dương ổn định; sát Flip dễ đổi chế độ)", ["fbA"])}${xrow("fbB", "9B (và 9D) theo xu hướng: ĐỨNG NGOÀI khi giá trong vùng đệm (mặc định TẮT: B10b coi chính Flip là mốc để đánh 9B; bật thì 9B tại Flip không bao giờ vào)")}
-    <div class="muted" style="font-size:10.5px;margin:0 0 4px">TL1 · TL2 · HG: vẫn đứng ngoài khi giá trong vùng đệm (như trước, khi «Lọc Flip» bật). <b style="color:#f0b429">Độ rộng vùng đệm và cách tách theo loại lệnh là GIẢ THUYẾT, anh Nam chưa cho số, chưa kiểm định.</b></div>
+    <div class="muted" style="font-size:10.5px;margin:0 0 4px">TL1 · TL2 · HG: vẫn đứng ngoài khi giá trong vùng đệm (như trước, khi «Lọc Flip» bật). <b style="color:#f0b429">Anh Nam 03/12 (CH29): vùng ±0,5% quanh Flip = CẢNH BÁO vùng chuyển pha, không tự vào lệnh. Cách tách theo loại lệnh (9A đứng ngoài, 9B không) vẫn là GIẢ THUYẾT của dashboard, chưa kiểm định (số 334).</b></div>
     <div class="muted" style="margin:2px 0 4px">Tỉ lệ lời/lỗ tối thiểu (TP1 ÷ SL) của TL1·TL2·HG: ${sel("ofRR", [0, 0.5, 1, 1.5, 2].map((n) => [n, n === 0 ? "0 (tắt)" : String(n)]), Number(OFS.minRR) || 0)} (thấp hơn thì KHÔNG ra tín hiệu)</div>
     <div class="muted" style="margin:2px 0 4px">R:R tối thiểu riêng cho nhóm HG (TP1 = tường đang hiển thị kế tiếp): ${sel("ofRRh", [0, 1, 1.5, 2, 2.5, 3].map((n) => [n, n === 0 ? "0 (tắt)" : String(n)]), hgRRmin())} (mặc định 2 = lời ≥ 2 × lỗ)</div>
     ${H("②b 9A/9B theo B10b (dự thảo anh Nam 23/11) · áp cả 9C/9D🧪", "mặc định = đúng B10b; tắt ô nào là đi KHÁC B10b (chỉ để so). Các ô dưới áp cho cả 9C/9D; riêng suất lệnh và «lệnh còn mở» thì 9C/9D tính NHÓM RIÊNG. B10b chưa được duyệt chính thức, CHƯA KIỂM ĐỊNH bằng backtest.")}
@@ -2187,7 +2195,7 @@ function renderProfile() {
       <td class="gn">${n(s.theta, dTh)}</td><td>${n(s.rho, 3)}</td><td>${n(s.charm, 4)}</td></tr>`;
   }).join("");
   const rt = S.state?.rate, rTxt = o.rate != null ? `r ${(o.rate * 100).toFixed(2)}%${rt?.src ? " (" + rt.src + ")" : ""}` : "";
-  const expo = o.net_vex != null ? ` · Vanna Exp ${fmtK(o.net_vex)}/1 vol · Charm Exp ${fmtK(o.net_cex)}/ngày · Θ OI ${fmtK(o.theta_oi)}/ngày` : "";
+  const expo = o.net_vex != null ? ` · ${o.net_dex != null ? `Net DEX ${fmtK(o.net_dex)} · ` : ""}Vanna Exp ${fmtK(o.net_vex)}/1 vol · Charm Exp ${fmtK(o.net_cex)}/ngày · Θ OI ${fmtK(o.theta_oi)}/ngày${o.dau_mode ? ` (dấu ${o.dau_mode === "dealer_short" ? "Dealer Short −1" : o.dau_mode})` : ""}` : "";   // 9b6g (327)
   // IV surface: IV ATM kỳ gần nhất của từng nhóm + skew (IV 95% − IV 105%, điểm vol; > 0 = put đắt hơn call)
   const seen = new Set(), ivTxt = (o.surface || []).filter((x) => !seen.has(x.tenor) && seen.add(x.tenor)).slice(0, 4)
     .map((x) => `${x.tenor} ${(x.atm_iv * 100).toFixed(1)}%${x.interp ? "*" : ""}`).join(" · ");
@@ -2227,13 +2235,14 @@ function tenorWTxt(o) {
   const t = o && o.tenor_w; if (!t) return "—";
   if (!t.on) return "tắt";
   const BN = { d: "DATE", w: "WEEK", m: "MONTH" };
-  return "A " + Object.entries(t.buckets).map(([b, v]) => `${BN[b]}·${v.n_exp}kỳ·${String(v.f.toFixed(2)).replace(".", ",")}`).join(" ");
+  const miss = !t.buckets.d && t.buckets.w ? (t.thieu === "don_week" ? " · thiếu DATE → 0/80/20 (anh Nam CH26)" : t.thieu ? " · thiếu DATE → chia lại theo rổ có mặt (cách cũ)" : "") : "";   // 9b6g (328)
+  return (t.method || "A") + " " + Object.entries(t.buckets).map(([b, v]) => `${BN[b]}·${v.n_exp}kỳ·${String(v.f.toFixed(2)).replace(".", ",")}`).join(" ") + miss;
 }
 function renderKpis() {
   const P = prim(), gld = opt("GLD"), iv = P?.strikes?.find((s) => s.iv)?.iv;
   const atmIv = (() => { const o = gld || P; if (!o) return null; const p = o.underlying; const s = o.strikes.reduce((b, x) => (b == null || Math.abs(x.strike - p) < Math.abs(b.strike - p) ? x : b), null); return s?.iv; })();
   $("#kpis").innerHTML = `<span>— Vol / Risk <b>${atmIv ? (atmIv * 100).toFixed(1) + "% IV" : "—"}</b></span>
-    <span>— XAU / GLD <b>×${fmt(gld?.ratio, 3)}</b></span><span>— Net GEX tổng <b>${(() => { const A = bangA(); return A ? fmtK(A.g) : fmtK(P?.net_gex); })()}</b>${P?.net_gex != null ? ` <span class="muted">(${P.source} ${fmtK(P.net_gex)})</span>` : ""}</span>
+    <span>— XAU / GLD <b>×${fmt(gld?.ratio, 3)}</b></span><span>— Net GEX tổng${(() => { const A = bangA(); return A?.tho ? " thô" : ""; })()} <b>${(() => { const A = bangA(); return A ? fmtK(A.g) : fmtK(P?.net_gex); })()}</b>${P?.net_gex != null ? ` <span class="muted">(${P.source} ${fmtK(P.net_gex)})</span>` : ""}</span>
     <span>— Regime <b>${P?.gamma_flip == null ? "—" : regimePct(P.underlying, P.gamma_flip).short}</b>${(() => { const A = bangA(); return A ? ` · Bảng A <b>${A.short}</b>` : ""; })()}</span>
     <span>— Hệ số kỳ hạn <b>${tenorWTxt(P)}</b></span>`;
   void iv;
