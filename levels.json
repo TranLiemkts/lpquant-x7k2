@@ -1,7 +1,7 @@
 {
  "schema": "lpquant.levels.v1",
- "built": "06/12/2026 09:29",
- "build_ms": 1796523199390,
+ "built": "06/12/2026 13:35",
+ "build_ms": 1796538612797,
  "spot": 3794.91,
  "basis": 12.0,
  "gld_mult": 10.9392,
@@ -10,14 +10,14 @@
  "default_set": "month",
  "sets": {
   "month": {
-   "label": "Tháng",
-   "contract": "OGG27",
-   "date": "2026-12-01",
+   "label": "Tháng (roll)",
+   "contract": "OGF27 (49%) + OGG27 (51%)",
+   "date": "2026-12-04",
    "rank": "oi",
    "gex": {
-    "cme": -24.7,
-    "gld": -43.3,
-    "at_spot": -65.36
+    "cme": 113.54,
+    "gld": -41.1,
+    "at_spot": 89.56
    },
    "hedge": [],
    "levels": [
@@ -25,24 +25,24 @@
      "key": "CW",
      "name": "Call Wall",
      "pool": "GC",
-     "xau": 3888.0,
-     "strike": 3900.0,
+     "xau": 3988.0,
+     "strike": 4000.0,
      "hard": 100,
-     "doi": 601,
-     "gex": 0.507,
-     "oi": 4506,
+     "doi": 277,
+     "gex": 51.5623,
+     "oi": 9042,
      "side": "c"
     },
     {
      "key": "T1",
      "name": "Tường phụ 1",
      "pool": "GC",
-     "xau": 3988.0,
-     "strike": 4000.0,
-     "hard": 93,
-     "doi": 186,
-     "gex": 0.0,
-     "oi": 4173,
+     "xau": 3888.0,
+     "strike": 3900.0,
+     "hard": 83,
+     "doi": 413,
+     "gex": 46.7873,
+     "oi": 7439,
      "side": "c"
     },
     {
@@ -51,10 +51,10 @@
      "pool": "GC",
      "xau": 3588.0,
      "strike": 3600.0,
-     "hard": 29,
-     "doi": 11,
-     "gex": 0.0,
-     "oi": 2039,
+     "hard": 47,
+     "doi": 1437,
+     "gex": -3.8249,
+     "oi": 5128,
      "side": "p"
     },
     {
@@ -64,17 +64,17 @@
      "xau": 3488.0,
      "strike": 3500.0,
      "hard": 100,
-     "doi": 424,
-     "gex": -0.0,
-     "oi": 6912,
+     "doi": 442,
+     "gex": -55.4005,
+     "oi": 10883,
      "side": "p"
     },
     {
      "key": "FLIP",
      "name": "Gamma Flip",
      "pool": "GC+GLD",
-     "xau": 3832.23,
-     "strike": 3844.23,
+     "xau": 3725.29,
+     "strike": 3737.29,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -85,11 +85,11 @@
      "key": "MAG",
      "name": "Magnet tăng tốc",
      "pool": "GC",
-     "xau": 3738.0,
-     "strike": 3750.0,
+     "xau": 3488.0,
+     "strike": 3500.0,
      "hard": null,
      "doi": null,
-     "gex": -50.1123,
+     "gex": -55.4005,
      "oi": null,
      "side": null
     },
@@ -117,7 +117,7 @@
    "strike": 355.0,
    "hard": 100,
    "doi": 0,
-   "gex": 13.8051,
+   "gex": 13.8698,
    "oi": 3743,
    "side": "c"
   },
@@ -129,7 +129,7 @@
    "strike": 341.0,
    "hard": 100,
    "doi": 541,
-   "gex": -1.082,
+   "gex": -1.097,
    "oi": 541,
    "side": "p"
   }
