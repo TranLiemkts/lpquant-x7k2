@@ -1,12 +1,12 @@
 {
  "schema": "lpquant.levels.v1",
- "built": "11/12/2026 21:12",
- "build_ms": 1796997409034,
- "spot": 3722.1,
+ "built": "12/12/2026 06:31",
+ "build_ms": 1797030911565,
+ "spot": 3729.28,
  "basis": 12.0,
- "gld_mult": 11.0076,
- "gld": 338.14,
- "rf": 0.0423199987411499,
+ "gld_mult": 10.943,
+ "gld": 340.79,
+ "rf": 0.04244999885559082,
  "default_set": "month",
  "sets": {
   "month": {
@@ -15,9 +15,9 @@
    "date": "2026-12-07",
    "rank": "oi",
    "gex": {
-    "cme": -90.96,
-    "gld": -333.87,
-    "at_spot": -457.24
+    "cme": -96.95,
+    "gld": -293.71,
+    "at_spot": -432.64
    },
    "hedge": [],
    "levels": [
@@ -41,7 +41,7 @@
      "strike": 3900.0,
      "hard": 98,
      "doi": -51,
-     "gex": 0.3342,
+     "gex": 0.0,
      "oi": 4613,
      "side": "c"
     },
@@ -53,7 +53,7 @@
      "strike": 3600.0,
      "hard": 47,
      "doi": -6,
-     "gex": 0.0396,
+     "gex": 0.0,
      "oi": 3483,
      "side": "p"
     },
@@ -73,8 +73,8 @@
      "key": "FLIP",
      "name": "Gamma Flip",
      "pool": "GC+GLD",
-     "xau": 3811.62,
-     "strike": 3823.62,
+     "xau": 3612.59,
+     "strike": 3624.59,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -89,7 +89,7 @@
      "strike": 3750.0,
      "hard": null,
      "doi": null,
-     "gex": -74.7738,
+     "gex": -148.9917,
      "oi": null,
      "side": null
     },
@@ -97,8 +97,8 @@
      "key": "MP",
      "name": "Max Pain",
      "pool": "GC",
-     "xau": 3738.0,
-     "strike": 3750.0,
+     "xau": 3788.0,
+     "strike": 3800.0,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -113,37 +113,37 @@
    "key": "GCW",
    "name": "Call Wall",
    "pool": "GLD",
-   "xau": 3852.66,
+   "xau": 3830.05,
    "strike": 350.0,
    "hard": 100,
-   "doi": 252,
-   "gex": 0.7148,
-   "oi": 6911,
+   "doi": 0,
+   "gex": 5.7354,
+   "oi": 2216,
    "side": "c"
   },
   {
    "key": "GPW",
    "name": "Put Wall",
    "pool": "GLD",
-   "xau": 3577.47,
-   "strike": 325.0,
+   "xau": 3720.62,
+   "strike": 340.0,
    "hard": 100,
-   "doi": 31,
-   "gex": -4.8503,
-   "oi": 4617,
+   "doi": 0,
+   "gex": -2.7912,
+   "oi": 409,
    "side": "p"
   }
  ],
  "macro": {
   "DXY": {
-   "v": 105.306,
-   "chg": -0.364,
-   "pct": -0.34
+   "v": 105.493,
+   "chg": -0.177,
+   "pct": -0.17
   },
   "US10Y": {
-   "v": 4.899,
-   "chg": -0.03,
-   "pct": -0.61
+   "v": 4.883,
+   "chg": -0.046,
+   "pct": -0.93
   }
  },
  "fred": {},
