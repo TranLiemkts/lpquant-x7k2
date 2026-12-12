@@ -1,7 +1,7 @@
 {
  "schema": "lpquant.levels.v1",
- "built": "12/12/2026 06:31",
- "build_ms": 1797030911565,
+ "built": "12/12/2026 13:10",
+ "build_ms": 1797054869282,
  "spot": 3729.28,
  "basis": 12.0,
  "gld_mult": 10.943,
@@ -15,9 +15,9 @@
    "date": "2026-12-07",
    "rank": "oi",
    "gex": {
-    "cme": -96.95,
-    "gld": -293.71,
-    "at_spot": -432.64
+    "cme": -86.49,
+    "gld": -288.57,
+    "at_spot": -422.89
    },
    "hedge": [],
    "levels": [
@@ -73,8 +73,8 @@
      "key": "FLIP",
      "name": "Gamma Flip",
      "pool": "GC+GLD",
-     "xau": 3612.59,
-     "strike": 3624.59,
+     "xau": 3613.14,
+     "strike": 3625.14,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -89,7 +89,7 @@
      "strike": 3750.0,
      "hard": null,
      "doi": null,
-     "gex": -148.9917,
+     "gex": -129.5595,
      "oi": null,
      "side": null
     },
@@ -117,7 +117,7 @@
    "strike": 350.0,
    "hard": 100,
    "doi": 0,
-   "gex": 5.7354,
+   "gex": 6.2838,
    "oi": 2216,
    "side": "c"
   },
@@ -129,16 +129,16 @@
    "strike": 340.0,
    "hard": 100,
    "doi": 0,
-   "gex": -2.7912,
+   "gex": -2.5479,
    "oi": 409,
    "side": "p"
   }
  ],
  "macro": {
   "DXY": {
-   "v": 105.493,
-   "chg": -0.177,
-   "pct": -0.17
+   "v": 105.51,
+   "chg": -0.16,
+   "pct": -0.15
   },
   "US10Y": {
    "v": 4.883,
