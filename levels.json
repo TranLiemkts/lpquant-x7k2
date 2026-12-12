@@ -1,12 +1,12 @@
 {
  "schema": "lpquant.levels.v1",
- "built": "12/12/2026 13:10",
- "build_ms": 1797054869282,
+ "built": "12/12/2026 13:41",
+ "build_ms": 1797057012886,
  "spot": 3729.28,
  "basis": 12.0,
  "gld_mult": 10.943,
  "gld": 340.79,
- "rf": 0.04244999885559082,
+ "rf": 0.04,
  "default_set": "month",
  "sets": {
   "month": {
@@ -16,8 +16,8 @@
    "rank": "oi",
    "gex": {
     "cme": -86.49,
-    "gld": -288.57,
-    "at_spot": -422.89
+    "gld": 3.11,
+    "at_spot": -131.21
    },
    "hedge": [],
    "levels": [
@@ -73,8 +73,8 @@
      "key": "FLIP",
      "name": "Gamma Flip",
      "pool": "GC+GLD",
-     "xau": 3613.14,
-     "strike": 3625.14,
+     "xau": 3756.06,
+     "strike": 3768.06,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -89,7 +89,7 @@
      "strike": 3750.0,
      "hard": null,
      "doi": null,
-     "gex": -129.5595,
+     "gex": -129.5597,
      "oi": null,
      "side": null
     },
@@ -117,7 +117,7 @@
    "strike": 350.0,
    "hard": 100,
    "doi": 0,
-   "gex": 6.2838,
+   "gex": 6.2535,
    "oi": 2216,
    "side": "c"
   },
@@ -129,7 +129,7 @@
    "strike": 340.0,
    "hard": 100,
    "doi": 0,
-   "gex": -2.5479,
+   "gex": -2.5589,
    "oi": 409,
    "side": "p"
   }
