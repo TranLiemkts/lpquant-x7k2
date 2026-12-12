@@ -1,12 +1,12 @@
 {
  "schema": "lpquant.levels.v1",
- "built": "12/12/2026 13:41",
- "build_ms": 1797057012886,
+ "built": "13/12/2026 06:31",
+ "build_ms": 1797117312765,
  "spot": 3729.28,
  "basis": 12.0,
  "gld_mult": 10.943,
  "gld": 340.79,
- "rf": 0.04,
+ "rf": 0.04244999885559082,
  "default_set": "month",
  "sets": {
   "month": {
@@ -15,9 +15,9 @@
    "date": "2026-12-07",
    "rank": "oi",
    "gex": {
-    "cme": -86.49,
-    "gld": 3.11,
-    "at_spot": -131.21
+    "cme": -125.99,
+    "gld": -295.62,
+    "at_spot": -429.94
    },
    "hedge": [],
    "levels": [
@@ -73,8 +73,8 @@
      "key": "FLIP",
      "name": "Gamma Flip",
      "pool": "GC+GLD",
-     "xau": 3756.06,
-     "strike": 3768.06,
+     "xau": 3612.72,
+     "strike": 3624.72,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -89,7 +89,7 @@
      "strike": 3750.0,
      "hard": null,
      "doi": null,
-     "gex": -129.5597,
+     "gex": -125.7057,
      "oi": null,
      "side": null
     },
@@ -97,8 +97,8 @@
      "key": "MP",
      "name": "Max Pain",
      "pool": "GC",
-     "xau": 3788.0,
-     "strike": 3800.0,
+     "xau": 3738.0,
+     "strike": 3750.0,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -117,7 +117,7 @@
    "strike": 350.0,
    "hard": 100,
    "doi": 0,
-   "gex": 6.2535,
+   "gex": 5.1843,
    "oi": 2216,
    "side": "c"
   },
@@ -129,7 +129,7 @@
    "strike": 340.0,
    "hard": 100,
    "doi": 0,
-   "gex": -2.5589,
+   "gex": -2.9853,
    "oi": 409,
    "side": "p"
   }
