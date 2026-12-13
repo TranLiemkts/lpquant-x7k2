@@ -1,7 +1,7 @@
 {
  "schema": "lpquant.levels.v1",
- "built": "13/12/2026 06:31",
- "build_ms": 1797117312765,
+ "built": "13/12/2026 10:45",
+ "build_ms": 1797132601410,
  "spot": 3729.28,
  "basis": 12.0,
  "gld_mult": 10.943,
@@ -15,9 +15,9 @@
    "date": "2026-12-07",
    "rank": "oi",
    "gex": {
-    "cme": -125.99,
-    "gld": -295.62,
-    "at_spot": -429.94
+    "cme": -116.87,
+    "gld": -288.43,
+    "at_spot": -414.1
    },
    "hedge": [],
    "levels": [
@@ -41,7 +41,7 @@
      "strike": 3900.0,
      "hard": 98,
      "doi": -51,
-     "gex": 0.0,
+     "gex": 0.0001,
      "oi": 4613,
      "side": "c"
     },
@@ -73,8 +73,8 @@
      "key": "FLIP",
      "name": "Gamma Flip",
      "pool": "GC+GLD",
-     "xau": 3612.72,
-     "strike": 3624.72,
+     "xau": 3846.78,
+     "strike": 3858.78,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -89,7 +89,7 @@
      "strike": 3750.0,
      "hard": null,
      "doi": null,
-     "gex": -125.7057,
+     "gex": -104.0571,
      "oi": null,
      "side": null
     },
@@ -117,7 +117,7 @@
    "strike": 350.0,
    "hard": 100,
    "doi": 0,
-   "gex": 5.1843,
+   "gex": 6.2059,
    "oi": 2216,
    "side": "c"
   },
@@ -129,7 +129,7 @@
    "strike": 340.0,
    "hard": 100,
    "doi": 0,
-   "gex": -2.9853,
+   "gex": -2.5691,
    "oi": 409,
    "side": "p"
   }
