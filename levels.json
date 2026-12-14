@@ -1,36 +1,42 @@
 {
  "schema": "lpquant.levels.v1",
- "built": "14/12/2026 13:36",
- "build_ms": 1797229812485,
- "spot": 3705.61,
+ "built": "15/12/2026 06:31",
+ "build_ms": 1797290112233,
+ "spot": 3659.98,
  "basis": 12.0,
- "gld_mult": 10.8736,
- "gld": 340.79,
- "rf": 0.04244999885559082,
+ "gld_mult": 10.9136,
+ "gld": 335.36,
+ "rf": 0.042630000114440916,
  "default_set": "month",
  "sets": {
   "month": {
    "label": "Tháng",
-   "contract": "OGF27",
+   "contract": "OGG27",
    "date": "2026-12-11",
    "rank": "oi",
    "gex": {
-    "cme": 87.33,
-    "gld": -560.67,
-    "at_spot": -498.17
+    "cme": -233.02,
+    "gld": -376.62,
+    "at_spot": -581.44
    },
-   "hedge": [],
+   "hedge": [
+    {
+     "lo": 3510.0,
+     "hi": 3525.0,
+     "hd": -1371.0
+    }
+   ],
    "levels": [
     {
      "key": "CW",
      "name": "Call Wall",
      "pool": "GC",
-     "xau": 3988.0,
-     "strike": 4000.0,
+     "xau": 3888.0,
+     "strike": 3900.0,
      "hard": 100,
-     "doi": -246,
-     "gex": 37.1731,
-     "oi": 4242,
+     "doi": -254,
+     "gex": 0.0,
+     "oi": 4359,
      "side": "c"
     },
     {
@@ -39,10 +45,10 @@
      "pool": "GC",
      "xau": 3788.0,
      "strike": 3800.0,
-     "hard": 93,
-     "doi": -21,
-     "gex": 44.9236,
-     "oi": 3966,
+     "hard": 40,
+     "doi": 211,
+     "gex": 0.0039,
+     "oi": 1727,
      "side": "c"
     },
     {
@@ -51,10 +57,10 @@
      "pool": "GC",
      "xau": 3588.0,
      "strike": 3600.0,
-     "hard": 54,
-     "doi": 560,
-     "gex": -36.4754,
-     "oi": 2381,
+     "hard": 30,
+     "doi": -1218,
+     "gex": 1.0012,
+     "oi": 2265,
      "side": "p"
     },
     {
@@ -64,17 +70,17 @@
      "xau": 3488.0,
      "strike": 3500.0,
      "hard": 100,
-     "doi": 158,
-     "gex": -58.014,
-     "oi": 4409,
+     "doi": 86,
+     "gex": -0.0,
+     "oi": 7460,
      "side": "p"
     },
     {
      "key": "FLIP",
      "name": "Gamma Flip",
      "pool": "GC+GLD",
-     "xau": 3777.36,
-     "strike": 3789.36,
+     "xau": 3614.03,
+     "strike": 3626.03,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -85,11 +91,11 @@
      "key": "MAG",
      "name": "Magnet tăng tốc",
      "pool": "GC",
-     "xau": 3488.0,
-     "strike": 3500.0,
+     "xau": 3688.0,
+     "strike": 3700.0,
      "hard": null,
      "doi": null,
-     "gex": -58.014,
+     "gex": -108.6734,
      "oi": null,
      "side": null
     },
@@ -97,8 +103,8 @@
      "key": "MP",
      "name": "Max Pain",
      "pool": "GC",
-     "xau": 3788.0,
-     "strike": 3800.0,
+     "xau": 3698.0,
+     "strike": 3710.0,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -113,37 +119,37 @@
    "key": "GCW",
    "name": "Call Wall",
    "pool": "GLD",
-   "xau": 3805.76,
-   "strike": 350.0,
+   "xau": 3743.36,
+   "strike": 343.0,
    "hard": 100,
-   "doi": 0,
-   "gex": 0.0001,
-   "oi": 2216,
+   "doi": 3030,
+   "gex": 6.7011,
+   "oi": 3134,
    "side": "c"
   },
   {
    "key": "GPW",
    "name": "Put Wall",
    "pool": "GLD",
-   "xau": 3697.02,
-   "strike": 340.0,
+   "xau": 3656.06,
+   "strike": 335.0,
    "hard": 100,
    "doi": 0,
-   "gex": -8.1526,
-   "oi": 409,
+   "gex": -2.9549,
+   "oi": 286,
    "side": "p"
   }
  ],
  "macro": {
   "DXY": {
-   "v": 105.565,
-   "chg": 0.055,
-   "pct": 0.05
+   "v": 105.929,
+   "chg": 0.419,
+   "pct": 0.4
   },
   "US10Y": {
-   "v": 4.883,
-   "chg": -0.046,
-   "pct": -0.93
+   "v": 4.859,
+   "chg": -0.024,
+   "pct": -0.49
   }
  },
  "fred": {},
