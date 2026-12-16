@@ -1,12 +1,12 @@
 {
  "schema": "lpquant.levels.v1",
- "built": "16/12/2026 06:31",
- "build_ms": 1797376522276,
- "spot": 3697.8,
+ "built": "16/12/2026 13:45",
+ "build_ms": 1797402617534,
+ "spot": 3679.48,
  "basis": 12.0,
- "gld_mult": 10.9038,
- "gld": 339.13,
- "rf": 0.042720003128051756,
+ "gld_mult": 10.9717,
+ "gld": 335.36,
+ "rf": 0.042630000114440916,
  "default_set": "month",
  "sets": {
   "month": {
@@ -15,11 +15,17 @@
    "date": "2026-12-11",
    "rank": "oi",
    "gex": {
-    "cme": -204.69,
-    "gld": -356.51,
-    "at_spot": -599.59
+    "cme": -430.23,
+    "gld": -897.14,
+    "at_spot": -1224.96
    },
-   "hedge": [],
+   "hedge": [
+    {
+     "lo": 3530.0,
+     "hi": 3550.0,
+     "hd": -1414.0
+    }
+   ],
    "levels": [
     {
      "key": "CW",
@@ -73,8 +79,8 @@
      "key": "FLIP",
      "name": "Gamma Flip",
      "pool": "GC+GLD",
-     "xau": 3613.13,
-     "strike": 3625.13,
+     "xau": 3598.04,
+     "strike": 3610.04,
      "hard": null,
      "doi": null,
      "gex": null,
@@ -89,7 +95,7 @@
      "strike": 3700.0,
      "hard": null,
      "doi": null,
-     "gex": -86.6037,
+     "gex": -348.7451,
      "oi": null,
      "side": null
     },
@@ -113,37 +119,37 @@
    "key": "GCW",
    "name": "Call Wall",
    "pool": "GLD",
-   "xau": 3849.04,
-   "strike": 353.0,
+   "xau": 3840.1,
+   "strike": 350.0,
    "hard": 100,
-   "doi": 0,
-   "gex": 0.2975,
-   "oi": 1998,
+   "doi": 506,
+   "gex": 0.0,
+   "oi": 963,
    "side": "c"
   },
   {
    "key": "GPW",
    "name": "Put Wall",
    "pool": "GLD",
-   "xau": 3652.77,
+   "xau": 3675.52,
    "strike": 335.0,
    "hard": 100,
    "doi": 67,
-   "gex": -1.8019,
+   "gex": -10.6295,
    "oi": 329,
    "side": "p"
   }
  ],
  "macro": {
   "DXY": {
-   "v": 105.807,
-   "chg": -0.113,
-   "pct": -0.11
+   "v": 106.041,
+   "chg": 0.121,
+   "pct": 0.11
   },
   "US10Y": {
-   "v": 4.839,
-   "chg": -0.02,
-   "pct": -0.41
+   "v": 4.859,
+   "chg": -0.024,
+   "pct": -0.49
   }
  },
  "fred": {},
